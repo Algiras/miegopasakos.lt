@@ -139,32 +139,40 @@
   }
 
 
-  /* Characters: pinned section, cards glide sideways with scroll */
-  .cast { position:relative; height:320vh; background:var(--bg); }
-  .cast .pin { position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
-  .cast .head { padding-top:72px; }
-  .cast .track { display:flex; gap:28px; padding:8px 24px 0 max(24px, calc((100vw - 1080px) / 2 + 24px)); will-change:transform; }
-  .char { flex:none; width:min(300px, 72vw, 42vh); border-radius:22px; background:var(--card); border:1px solid var(--line); overflow:hidden;
-          box-shadow:0 18px 40px rgba(0,0,0,.35); transform:translateY(calc(var(--lift, 0) * 1px)) rotate(calc(var(--tilt, 0) * 1deg)); transition:box-shadow .3s; }
-  .char:hover { box-shadow:0 0 0 1px var(--gold), 0 24px 60px rgba(242,207,122,.18); }
-  .char img { display:block; width:100%; aspect-ratio:1; object-fit:cover; }
-  .char div { padding:16px 18px 20px; }
-  .char h3 { margin:0 0 4px; font-family:var(--serif); font-weight:normal; font-size:1.35rem; color:var(--gold); }
-  .char p { margin:0 0 10px; color:var(--muted); font-size:.95rem; line-height:1.45; }
-  .char small { display:inline-block; padding:3px 10px; border-radius:999px; background:rgba(242,207,122,.1); color:var(--gold); font-size:.8rem; }
-  .cast .progress { height:2px; margin:28px auto 0; width:min(1032px, calc(100% - 48px)); background:var(--line); border-radius:2px; }
-  .cast .progress i { display:block; height:100%; width:0; background:var(--gold); border-radius:2px; }
+  /* Characters: one row per character, portraits alternate sides and slide in */
+  .cast { padding:72px 0 40px; background:var(--bg); }
+  .cast .list { display:flex; flex-direction:column; gap:clamp(48px, 9vh, 110px); margin-top:40px; }
+  .char { display:grid; grid-template-columns:minmax(0, 340px) 1fr; gap:clamp(24px, 5vw, 64px); align-items:center; }
+  .char:nth-child(even) { grid-template-columns:1fr minmax(0, 340px); }
+  .char:nth-child(even) .portrait { order:2; }
+  .char:nth-child(even) .text { text-align:right; }
+  .portrait { position:relative; border-radius:50%; aspect-ratio:1; overflow:hidden;
+              box-shadow:0 0 0 3px rgba(242,207,122,.35), 0 0 80px 6px rgba(242,207,122,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .portrait img { display:block; width:100%; height:118%; object-fit:cover; will-change:transform; }
+  .char .num { font-family:var(--serif); color:rgba(242,207,122,.35); font-size:clamp(3rem, 8vw, 5.5rem); line-height:1; }
+  .char h3 { margin:6px 0 10px; font-family:var(--serif); font-weight:normal; font-size:clamp(1.8rem, 4vw, 2.6rem); color:var(--gold); }
+  .char p { margin:0 0 14px; color:var(--ink); opacity:.85; font-size:1.08rem; max-width:460px; }
+  .char:nth-child(even) p { margin-left:auto; }
+  .char small { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(242,207,122,.12); color:var(--gold); font-size:.85rem; letter-spacing:.03em; }
+  .char .portrait { opacity:0; transform:translateX(-60px) scale(.92); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .char:nth-child(even) .portrait { transform:translateX(60px) scale(.92); }
+  .char .text { opacity:0; transform:translateY(24px); transition:opacity 1s ease .15s, transform 1s ease .15s; }
+  .char.in .portrait, .char.in .text { opacity:1; transform:none; }
+  @media (max-width:760px) {
+    .char, .char:nth-child(even) { grid-template-columns:1fr; text-align:center; }
+    .char:nth-child(even) .portrait { order:0; }
+    .char .text, .char:nth-child(even) .text { text-align:center; }
+    .char p, .char:nth-child(even) p { margin-left:auto; margin-right:auto; }
+    .portrait { width:min(260px, 70vw); margin:0 auto; }
+  }
+  @media (prefers-reduced-motion:reduce) { .char .portrait, .char .text { opacity:1; transform:none; } }
 
   /* Gilė trots along the bottom of the screen as you scroll */
-  #gile-run { position:fixed; left:0; bottom:10px; z-index:5; width:109px; height:100px; pointer-events:none;
-              background:url(img/gile_trot.png) 0 0 / auto 100% no-repeat; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));
-              opacity:0; transition:opacity .5s; }
+  #gile-run { position:fixed; left:0; bottom:12px; z-index:5; width:110px; pointer-events:none; opacity:0; transition:opacity .5s; }
+  #gile-run img { display:block; width:100%; height:auto; transform-origin:50% 100%; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
   #gile-run.show { opacity:1; }
-  @media (max-width:760px) { #gile-run { width:76px; height:70px; } }
-  @media (prefers-reduced-motion:reduce) {
-    .cast { height:auto; } .cast .pin { position:static; height:auto; padding:64px 0; }
-    .cast .track { overflow-x:auto; transform:none !important; } .cast .progress { display:none; } #gile-run { display:none; }
-  }
+  @media (max-width:760px) { #gile-run { width:78px; } }
+  @media (prefers-reduced-motion:reduce) { #gile-run { display:none; } }
 
   @media (max-width:760px) {
     .top nav { display:none; }
@@ -242,23 +250,47 @@
   </section>
 
   <section class="cast" id="veikejai" aria-labelledby="cast-title">
-    <div class="pin">
-      <div class="wrap head">
-        <p class="eyebrow">Veikėjai</p>
-        <h2 id="cast-title">Susipažinkite su mūsų pasakų draugais</h2>
+    <div class="wrap">
+      <p class="eyebrow reveal">Veikėjai</p>
+      <h2 id="cast-title" class="reveal">Susipažinkite su mūsų pasakų draugais</h2>
+      <div class="list">
+        <article class="char">
+          <div class="portrait"><img src="img/chars/gile.jpg" alt="Gilė" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">01</div><h3>Gilė</h3><p>Smalsi ir išdykusi malinua šuniukė iš Kalnėnų. Visur nori nubėgti pirmoji.</p><small>smalsumas</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/mole.jpg" alt="Molė" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">02</div><h3>Molė</h3><p>Didelė, išmintinga, bet kiek baikšti vyresnė šunė. Visada saugo Gilę.</p><small>išmintis</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/mazasis_kaukas.jpg" alt="Mažasis Kaukas" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">03</div><h3>Mažasis Kaukas</h3><p>Gerasis namų ir miško dvasinukas, mokantis dalytis.</p><small>dalijimasis</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/kaledu_senelis.jpg" alt="Kalėdų Senelis" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">04</div><h3>Kalėdų Senelis</h3><p>Švelnus žiemos pasakų senelis su žibintu.</p><small>dosnumas</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/aitvaras.jpg" alt="Švelnusis Aitvaras" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">05</div><h3>Švelnusis Aitvaras</h3><p>Ugninis paukštis-dvasėlė, nešantis ne auksą, o šilumą.</p><small>šeimos šiluma</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/zemepatis.jpg" alt="Žemėpatis" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">06</div><h3>Žemėpatis</h3><p>Sodybų ir gamtos tvarkos globėjas.</p><small>sąžiningumas</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/laima.jpg" alt="Laima" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">07</div><h3>Laima</h3><p>Gerumo ir likimo globėja, padedanti patikėti savimi.</p><small>drąsa</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/jurate.jpg" alt="Jūratė" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">08</div><h3>Jūratė</h3><p>Baltijos jūros gintaro rūmų karalienė.</p><small>užuojauta</small></div>
+        </article>
+        <article class="char">
+          <div class="portrait"><img src="img/chars/gabija.jpg" alt="Gabija" width="480" height="480" loading="lazy" data-drift></div>
+          <div class="text"><div class="num">09</div><h3>Gabija</h3><p>Namų ugnies ir židinio globėja.</p><small>namų jaukumas</small></div>
+        </article>
       </div>
-      <div class="track">
-        <article class="char"><img src="img/chars/gile.jpg" alt="Gilė" width="480" height="480" loading="lazy"><div><h3>Gilė</h3><p>Smalsi ir išdykusi malinua šuniukė iš Kalnėnų. Visur nori nubėgti pirmoji.</p><small>smalsumas</small></div></article>
-        <article class="char"><img src="img/chars/mole.jpg" alt="Molė" width="480" height="480" loading="lazy"><div><h3>Molė</h3><p>Didelė, išmintinga, bet kiek baikšti vyresnė šunė. Visada saugo Gilę.</p><small>išmintis</small></div></article>
-        <article class="char"><img src="img/chars/mazasis_kaukas.jpg" alt="Mažasis Kaukas" width="480" height="480" loading="lazy"><div><h3>Mažasis Kaukas</h3><p>Gerasis namų ir miško dvasinukas, mokantis dalytis.</p><small>dalijimasis</small></div></article>
-        <article class="char"><img src="img/chars/kaledu_senelis.jpg" alt="Kalėdų Senelis" width="480" height="480" loading="lazy"><div><h3>Kalėdų Senelis</h3><p>Švelnus žiemos pasakų senelis su žibintu.</p><small>dosnumas</small></div></article>
-        <article class="char"><img src="img/chars/aitvaras.jpg" alt="Švelnusis Aitvaras" width="480" height="480" loading="lazy"><div><h3>Švelnusis Aitvaras</h3><p>Ugninis paukštis-dvasėlė, nešantis ne auksą, o šilumą.</p><small>šeimos šiluma</small></div></article>
-        <article class="char"><img src="img/chars/zemepatis.jpg" alt="Žemėpatis" width="480" height="480" loading="lazy"><div><h3>Žemėpatis</h3><p>Sodybų ir gamtos tvarkos globėjas.</p><small>sąžiningumas</small></div></article>
-        <article class="char"><img src="img/chars/laima.jpg" alt="Laima" width="480" height="480" loading="lazy"><div><h3>Laima</h3><p>Gerumo ir likimo globėja, padedanti patikėti savimi.</p><small>drąsa</small></div></article>
-        <article class="char"><img src="img/chars/jurate.jpg" alt="Jūratė" width="480" height="480" loading="lazy"><div><h3>Jūratė</h3><p>Baltijos jūros gintaro rūmų karalienė.</p><small>užuojauta</small></div></article>
-        <article class="char"><img src="img/chars/gabija.jpg" alt="Gabija" width="480" height="480" loading="lazy"><div><h3>Gabija</h3><p>Namų ugnies ir židinio globėja.</p><small>namų jaukumas</small></div></article>
-      </div>
-      <div class="progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
@@ -299,7 +331,7 @@
     </nav>
   </div>
 </footer>
-<div id="gile-run" aria-hidden="true"></div>
+<div id="gile-run" aria-hidden="true"><img src="img/gile_hop.png" alt=""></div>
 
 <script>
   (function () {
@@ -330,38 +362,40 @@
       ticking = false;
     }
 
-    // Characters: while the section is pinned, vertical scroll slides the cards sideways.
-    var cast = document.querySelector('.cast'), track = cast && cast.querySelector('.track'), bar = cast && cast.querySelector('.progress i');
-    var cards = track ? [].slice.call(track.children) : [];
+    // Characters: rows appear as they scroll in; portraits drift slightly inside their circles.
+    var rowsEls = document.querySelectorAll('.char'), drifts = document.querySelectorAll('[data-drift]');
+    var io2 = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    rowsEls.forEach(function (r) { io2.observe(r); });
     function castScroll() {
-      if (!cast || reduce) return;
-      var r = cast.getBoundingClientRect(), span = r.height - innerHeight;
-      var p = Math.min(1, Math.max(0, -r.top / span));
-      var max = track.scrollWidth - innerWidth + 48;
-      track.style.transform = 'translate3d(' + (-p * max).toFixed(1) + 'px,0,0)';
-      bar.style.width = (p * 100).toFixed(1) + '%';
-      var mid = innerWidth / 2;
-      cards.forEach(function (c) {
-        var b = c.getBoundingClientRect(), d = (b.left + b.width / 2 - mid) / innerWidth; // -0.5..0.5 around centre
-        c.style.setProperty('--lift', (Math.abs(d) * 40).toFixed(1));
-        c.style.setProperty('--tilt', (d * 6).toFixed(2));
+      if (reduce) return;
+      drifts.forEach(function (img) {
+        var r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        var d = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;  // -1..1
+        img.style.transform = 'translate3d(0,' + (d * -30 - 8).toFixed(1) + 'px,0)';
       });
     }
 
-    // Gilė: frame advances with scroll distance, position follows page progress, she turns when scrolling up.
-    var run = document.getElementById('gile-run'), frames = 12, frameW = 1.0904, lastY = scrollY, dist = 0, dir = 1;
+    // Gilė hops along the bottom: position follows page progress, each hop is a small arc with a tilt;
+    // she faces the way you scroll and settles back down when scrolling stops.
+    var run = document.getElementById('gile-run'), pup = run && run.querySelector('img'), lastY = scrollY, dist = 0, dir = 1, settle;
     function gileScroll() {
       if (!run || reduce) return;
       var y = scrollY, dy = y - lastY; lastY = y;
       if (dy) { dist += Math.abs(dy); dir = dy > 0 ? 1 : -1; }
       var doc = document.documentElement.scrollHeight - innerHeight;
-      var p = doc > 0 ? y / doc : 0, w = run.offsetWidth, h = run.offsetHeight;
-      var x = p * (innerWidth - w);
-      var f = Math.floor(dist / 16) % frames;
-      var bob = Math.abs(Math.sin(dist / 16 * Math.PI / 3)) * -3;   // small bounce, two per stride
-      run.style.backgroundPosition = (-f * frameW * h) + 'px 0';
-      run.style.transform = 'translate(' + x.toFixed(1) + 'px,' + bob.toFixed(1) + 'px)' + (dir < 0 ? ' scaleX(-1)' : '');
+      var p = doc > 0 ? y / doc : 0, x = p * (innerWidth - run.offsetWidth);
+      var phase = (dist % 140) / 140;                       // one hop per 140px of scrolling
+      var lift = Math.sin(phase * Math.PI) * 16;             // arc height
+      var tilt = Math.cos(phase * Math.PI) * 7;              // nose up on take-off, down on landing
+      var squash = 1 - Math.max(0, .08 - Math.sin(phase * Math.PI) * .08);  // tiny squash at landing
+      run.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+      pup.style.transform = 'translateY(' + (-lift).toFixed(1) + 'px) scaleX(' + dir + ') rotate(' + (-tilt * dir * dir).toFixed(1) + 'deg) scaleY(' + squash.toFixed(3) + ')';
       run.classList.toggle('show', y > innerHeight * 0.4);
+      clearTimeout(settle);
+      settle = setTimeout(function () { pup.style.transition = 'transform .35s ease-out'; pup.style.transform = 'scaleX(' + dir + ')'; setTimeout(function () { pup.style.transition = ''; }, 360); }, 140);
     }
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     addEventListener('resize', onScroll);
