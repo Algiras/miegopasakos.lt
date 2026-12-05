@@ -84,7 +84,7 @@
   /* Season + values */
   .split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
   .split { grid-template-columns:minmax(0,360px) 1fr; justify-content:center; }
-  .split img { width:100%; max-width:360px; justify-self:center; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .split img { width:100%; max-width:360px; height:auto; aspect-ratio:1; justify-self:center; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
   .values { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:18px; margin-top:8px; }
   .value { padding:22px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); }
   .value h3 { margin:0 0 6px; font-family:var(--serif); font-weight:normal; font-size:1.2rem; color:var(--gold); }
