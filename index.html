@@ -83,7 +83,8 @@
 
   /* Season + values */
   .split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
-  .split img { width:100%; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .split { grid-template-columns:minmax(0,360px) 1fr; justify-content:center; }
+  .split img { width:100%; max-width:360px; justify-self:center; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
   .values { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:18px; margin-top:8px; }
   .value { padding:22px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); }
   .value h3 { margin:0 0 6px; font-family:var(--serif); font-weight:normal; font-size:1.2rem; color:var(--gold); }
@@ -140,6 +141,7 @@
   @media (max-width:760px) {
     .top nav { display:none; }
     .split { grid-template-columns:1fr; gap:28px; }
+    .split img { max-width:240px; }
     section { padding:56px 0; }
     .hero { min-height:78vh; }
   }
@@ -318,7 +320,7 @@
     var id = el.dataset.id, title = el.querySelector('p').textContent;
     var btn = document.createElement('button');
     btn.setAttribute('aria-label', 'Žiūrėti: ' + title);
-    btn.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+    btn.style.backgroundImage = 'url(img/v_' + id + '.jpg)';
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
