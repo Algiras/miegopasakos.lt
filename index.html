@@ -168,11 +168,6 @@
   @media (prefers-reduced-motion:reduce) { .char .portrait, .char .text { opacity:1; transform:none; } }
 
   /* Gilė trots along the bottom of the screen as you scroll */
-  #gile-run { position:fixed; left:0; bottom:12px; z-index:5; width:110px; pointer-events:none; opacity:0; transition:opacity .5s; }
-  #gile-run img { display:block; width:100%; height:auto; transform-origin:50% 100%; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
-  #gile-run.show { opacity:1; }
-  @media (max-width:760px) { #gile-run { width:78px; } }
-  @media (prefers-reduced-motion:reduce) { #gile-run { display:none; } }
 
   @media (max-width:760px) {
     .top nav { display:none; }
@@ -331,7 +326,6 @@
     </nav>
   </div>
 </footer>
-<div id="gile-run" aria-hidden="true"><img src="img/gile_hop.png" alt=""></div>
 
 <script>
   (function () {
@@ -358,7 +352,7 @@
         var offset = (r.top + r.height / 2 - innerHeight / 2) * -parseFloat(l.dataset.speed);
         l.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
       });
-      castScroll(); gileScroll();
+      castScroll();
       ticking = false;
     }
 
@@ -378,25 +372,6 @@
       });
     }
 
-    // Gilė hops along the bottom: position follows page progress, each hop is a small arc with a tilt;
-    // she faces the way you scroll and settles back down when scrolling stops.
-    var run = document.getElementById('gile-run'), pup = run && run.querySelector('img'), lastY = scrollY, dist = 0, dir = 1, settle;
-    function gileScroll() {
-      if (!run || reduce) return;
-      var y = scrollY, dy = y - lastY; lastY = y;
-      if (dy) { dist += Math.abs(dy); dir = dy > 0 ? 1 : -1; }
-      var doc = document.documentElement.scrollHeight - innerHeight;
-      var p = doc > 0 ? y / doc : 0, x = p * (innerWidth - run.offsetWidth);
-      var phase = (dist % 140) / 140;                       // one hop per 140px of scrolling
-      var lift = Math.sin(phase * Math.PI) * 16;             // arc height
-      var tilt = Math.cos(phase * Math.PI) * 7;              // nose up on take-off, down on landing
-      var squash = 1 - Math.max(0, .08 - Math.sin(phase * Math.PI) * .08);  // tiny squash at landing
-      run.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
-      pup.style.transform = 'translateY(' + (-lift).toFixed(1) + 'px) scaleX(' + dir + ') rotate(' + (-tilt * dir * dir).toFixed(1) + 'deg) scaleY(' + squash.toFixed(3) + ')';
-      run.classList.toggle('show', y > innerHeight * 0.4);
-      clearTimeout(settle);
-      settle = setTimeout(function () { pup.style.transition = 'transform .35s ease-out'; pup.style.transform = 'scaleX(' + dir + ')'; setTimeout(function () { pup.style.transition = ''; }, 360); }, 140);
-    }
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     addEventListener('resize', onScroll);
     onScroll();
