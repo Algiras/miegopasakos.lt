@@ -156,11 +156,11 @@
   .cast .progress i { display:block; height:100%; width:0; background:var(--gold); border-radius:2px; }
 
   /* Gilė trots along the bottom of the screen as you scroll */
-  #gile-run { position:fixed; left:0; bottom:10px; z-index:5; width:128px; height:100px; pointer-events:none;
+  #gile-run { position:fixed; left:0; bottom:10px; z-index:5; width:109px; height:100px; pointer-events:none;
               background:url(img/gile_trot.png) 0 0 / auto 100% no-repeat; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));
               opacity:0; transition:opacity .5s; }
   #gile-run.show { opacity:1; }
-  @media (max-width:760px) { #gile-run { width:90px; height:70px; } }
+  @media (max-width:760px) { #gile-run { width:76px; height:70px; } }
   @media (prefers-reduced-motion:reduce) {
     .cast { height:auto; } .cast .pin { position:static; height:auto; padding:64px 0; }
     .cast .track { overflow-x:auto; transform:none !important; } .cast .progress { display:none; } #gile-run { display:none; }
@@ -349,7 +349,7 @@
     }
 
     // Gilė: frame advances with scroll distance, position follows page progress, she turns when scrolling up.
-    var run = document.getElementById('gile-run'), frames = 9, frameW = 256 / 200, lastY = scrollY, dist = 0, dir = 1;
+    var run = document.getElementById('gile-run'), frames = 12, frameW = 1.0904, lastY = scrollY, dist = 0, dir = 1;
     function gileScroll() {
       if (!run || reduce) return;
       var y = scrollY, dy = y - lastY; lastY = y;
@@ -357,9 +357,10 @@
       var doc = document.documentElement.scrollHeight - innerHeight;
       var p = doc > 0 ? y / doc : 0, w = run.offsetWidth, h = run.offsetHeight;
       var x = p * (innerWidth - w);
-      var f = Math.floor(dist / 28) % frames;
+      var f = Math.floor(dist / 16) % frames;
+      var bob = Math.abs(Math.sin(dist / 16 * Math.PI / 3)) * -3;   // small bounce, two per stride
       run.style.backgroundPosition = (-f * frameW * h) + 'px 0';
-      run.style.transform = 'translateX(' + x.toFixed(1) + 'px)' + (dir < 0 ? ' scaleX(-1)' : '');
+      run.style.transform = 'translate(' + x.toFixed(1) + 'px,' + bob.toFixed(1) + 'px)' + (dir < 0 ? ' scaleX(-1)' : '');
       run.classList.toggle('show', y > innerHeight * 0.4);
     }
     addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
