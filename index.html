@@ -5,75 +5,315 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miego Pasakos — ramios lietuviškos pasakos vaikams prieš miegą</title>
 <meta name="description" content="Ramios lietuviškos pasakos vaikams (3–7 m.) prieš miegą. Klausykite YouTube, Spotify, Apple Podcasts ir TikTok. Nauja pasaka kas vakarą 19:00.">
-<meta property="og:title" content="Miego Pasakos">
-<meta property="og:description" content="Ramios lietuviškos pasakos vaikams prieš miegą. Nauja pasaka kas vakarą 19:00.">
-<meta property="og:image" content="https://miegopasakos.lt/img/og.jpg">
+<link rel="canonical" href="https://miegopasakos.lt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miego Pasakos — pasakos vaikams prieš miegą">
+<meta property="og:description" content="Ramios lietuviškos pasakos vaikams (3–7 m.). Nauja pasaka kas vakarą 19:00.">
+<meta property="og:image" content="https://miegopasakos.lt/img/banner.jpg">
 <meta property="og:url" content="https://miegopasakos.lt/">
-<meta name="theme-color" content="#0b1026">
-<link rel="icon" href="img/avatar.png">
+<meta property="og:locale" content="lt_LT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1330">
+<link rel="icon" href="img/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Miego Pasakos","url":"https://miegopasakos.lt/","logo":"https://miegopasakos.lt/img/logo.png",
+ "sameAs":["https://www.youtube.com/@MiegoPasakosLT","https://open.spotify.com/show/70QlljX40ivVqrEpmoG8a2","https://podcasts.apple.com/us/podcast/id6840053927","https://www.tiktok.com/@miegopasakos","https://www.patreon.com/miegopasakos"]}
+</script>
 <style>
-  :root { --bg:#0b1026; --card:#151b3d; --ink:#f3efe3; --muted:#b9b6c9; --gold:#f2c96b; }
+  :root {
+    --bg:#0d1330; --bg2:#111a40; --card:#162050; --line:rgba(255,255,255,.08);
+    --ink:#f4f0e6; --muted:#aeb3cc; --gold:#f2cf7a; --gold-ink:#1a1408;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:radial-gradient(ellipse at top, #1b2457 0%, var(--bg) 60%); color:var(--ink);
-         font:17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height:100vh; }
-  main { max-width:880px; margin:0 auto; padding:48px 20px 64px; }
-  header { text-align:center; }
-  header img { width:120px; height:120px; border-radius:50%; box-shadow:0 0 0 4px rgba(242,201,107,.35); }
-  h1 { font-family:Georgia, "Times New Roman", serif; font-size:2.4rem; margin:18px 0 6px; color:var(--gold); }
-  .lead { color:var(--muted); max-width:560px; margin:0 auto; }
-  .badge { display:inline-block; margin-top:14px; padding:6px 14px; border-radius:999px; background:rgba(242,201,107,.12); color:var(--gold); font-size:.95rem; }
-  .links { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin:36px 0 44px; }
-  .links a { display:flex; align-items:center; gap:10px; padding:14px 16px; border-radius:14px; background:var(--card);
-             color:var(--ink); text-decoration:none; font-weight:600; border:1px solid rgba(255,255,255,.06); transition:transform .15s, border-color .15s; }
-  .links a:hover, .links a:focus-visible { transform:translateY(-2px); border-color:var(--gold); }
-  .links .dot { width:12px; height:12px; border-radius:50%; flex:none; }
-  h2 { font-family:Georgia, serif; font-weight:normal; color:var(--gold); margin:0 0 16px; }
-  .videos { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-  .video { background:var(--card); border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.06); }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  /* Top bar */
+  .top { position:absolute; inset:0 0 auto 0; z-index:2; }
+  .top .wrap { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--serif); font-size:1.15rem; }
+  .brand img { width:36px; height:36px; border-radius:50%; }
+  .top nav a { margin-left:22px; text-decoration:none; color:var(--muted); font-size:.95rem; }
+  .top nav a:hover { color:var(--ink); }
+
+  /* Hero */
+  .hero { position:relative; min-height:100vh; display:flex; align-items:center;
+          background:url(img/banner.jpg) center 35%/cover no-repeat; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,19,48,.55) 0%, rgba(13,19,48,0) 25%, rgba(13,19,48,0) 55%, var(--bg) 100%); }
+  .hero .wrap { position:relative; z-index:1; padding-bottom:40px; text-align:center; }
+  .hero p { margin:0 auto 26px; max-width:620px; font-size:1.15rem; color:#e7e4f2; text-shadow:0 1px 12px rgba(0,0,0,.5); }
+  .cta { display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .btn { display:inline-block; padding:13px 24px; border-radius:999px; text-decoration:none; font-weight:600; font-size:1rem; }
+  .btn.primary { background:var(--gold); color:var(--gold-ink); }
+  .btn.primary:hover { filter:brightness(1.07); }
+  .btn.ghost { border:1px solid rgba(255,255,255,.35); color:var(--ink); background:rgba(13,19,48,.35); backdrop-filter:blur(4px); }
+  .btn.ghost:hover { border-color:var(--gold); }
+
+  section { padding:72px 0; }
+  .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.78rem; color:var(--gold); margin:0 0 10px; }
+  h2 { font-family:var(--serif); font-weight:normal; font-size:clamp(1.7rem, 3vw, 2.3rem); line-height:1.2; margin:0 0 14px; }
+  .sub { color:var(--muted); max-width:620px; margin:0 0 36px; }
+
+  /* Platforms */
+  .platforms { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; }
+  .platform { display:block; padding:20px; border-radius:16px; background:var(--card); border:1px solid var(--line);
+              text-decoration:none; transition:transform .15s, border-color .15s; }
+  .platform:hover, .platform:focus-visible { transform:translateY(-3px); border-color:var(--gold); }
+  .platform .bar { width:28px; height:4px; border-radius:4px; margin-bottom:16px; }
+  .platform strong { display:block; font-size:1.08rem; }
+  .platform span { color:var(--muted); font-size:.92rem; }
+
+  /* Videos */
+  .videos-bg { background:var(--bg2); }
+  .videos { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; }
+  .video { border-radius:16px; overflow:hidden; background:var(--card); border:1px solid var(--line); }
   .video button { all:unset; cursor:pointer; display:block; position:relative; width:100%; aspect-ratio:16/9; background:#000 center/cover; }
-  .video button::after { content:"▶"; position:absolute; inset:0; margin:auto; width:64px; height:64px; border-radius:50%;
-                         background:rgba(11,16,38,.75); color:var(--gold); font-size:26px; display:grid; place-items:center; }
-  .video button:focus-visible { outline:3px solid var(--gold); }
+  .video button::after { content:""; position:absolute; inset:0; margin:auto; width:60px; height:60px; border-radius:50%;
+                         background:rgba(13,19,48,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f2cf7a' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;
+                         transition:transform .15s; }
+  .video button:hover::after { transform:scale(1.08); }
+  .video button:focus-visible { outline:3px solid var(--gold); outline-offset:-3px; }
   .video iframe { width:100%; aspect-ratio:16/9; border:0; display:block; }
-  .video p { margin:0; padding:12px 14px; font-size:.98rem; }
-  footer { margin-top:48px; text-align:center; color:var(--muted); font-size:.9rem; }
-  footer a { color:var(--muted); }
+  .video p { margin:0; padding:14px 16px 16px; font-size:.98rem; }
+  .more { margin-top:28px; text-align:center; }
+
+  /* Season + values */
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .split img { width:100%; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .values { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:18px; margin-top:8px; }
+  .value { padding:22px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); }
+  .value h3 { margin:0 0 6px; font-family:var(--serif); font-weight:normal; font-size:1.2rem; color:var(--gold); }
+  .value p { margin:0; color:var(--muted); font-size:.96rem; }
+
+  footer { border-top:1px solid var(--line); padding:36px 0 48px; color:var(--muted); font-size:.92rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:16px 28px; justify-content:space-between; align-items:center; }
+  footer nav a { margin-right:18px; text-decoration:none; }
+  footer nav a:hover { color:var(--ink); }
+
+  /* Sticky bar that solidifies after scrolling */
+  .top { position:fixed; transition:background .3s, box-shadow .3s; }
+  .top.solid { background:rgba(13,19,48,.82); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line); }
+  .brand img { width:44px; height:44px; box-shadow:0 0 0 2px rgba(242,207,122,.45); }
+
+  /* Hero layers */
+  .hero { overflow:hidden; background:none; }
+  .hero .layer { position:absolute; inset:-12% 0 -12% 0; will-change:transform; }
+  .hero .bg { background:url(img/sniego_aikstele.jpg) center 40%/cover no-repeat; }
+  .hero .wrap::before { content:""; position:absolute; inset:-60px -40px; z-index:-1; background:radial-gradient(ellipse at center, rgba(13,19,48,.72) 0%, rgba(13,19,48,.45) 45%, rgba(13,19,48,0) 72%); }
+  .hero canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+  .hero::after { z-index:1; }
+  .hero .wrap { z-index:2; }
+  .logo-big { width:132px; height:132px; border-radius:50%; margin:0 auto 18px; display:block;
+              box-shadow:0 0 0 3px rgba(242,207,122,.55), 0 0 60px 10px rgba(242,207,122,.25);
+              animation:bob 6s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-8px) } }
+  .hero h1 { font-family:var(--serif); font-weight:normal; font-size:clamp(2.4rem, 6vw, 4rem); margin:0 0 10px; color:var(--gold);
+             text-shadow:0 2px 24px rgba(0,0,0,.55); letter-spacing:.01em; }
+  .scroll-hint { display:block; margin:30px auto 0; width:26px; height:40px; border:2px solid rgba(255,255,255,.45); border-radius:14px; position:relative; }
+  .scroll-hint::after { content:""; position:absolute; left:50%; top:8px; width:4px; height:8px; margin-left:-2px; border-radius:2px; background:var(--gold); animation:wheel 1.8s ease-in-out infinite; }
+  @keyframes wheel { 0% { opacity:0; transform:translateY(0) } 30% { opacity:1 } 100% { opacity:0; transform:translateY(12px) } }
+
+  /* Parallax band */
+  .band { position:relative; height:min(70vh, 560px); overflow:hidden; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .band .layer { position:absolute; inset:-20% 0; background:center/cover no-repeat; will-change:transform; }
+  .band::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, var(--bg) 0%, rgba(13,19,48,.25) 30%, rgba(13,19,48,.25) 70%, var(--bg2) 100%); }
+  .band blockquote { position:relative; z-index:1; margin:0; padding:0 24px; font-family:var(--serif); font-size:clamp(1.5rem, 3.4vw, 2.4rem);
+                     line-height:1.35; max-width:760px; text-shadow:0 2px 20px rgba(0,0,0,.6); }
+  .band cite { display:block; margin-top:14px; font-size:1rem; font-style:normal; color:var(--gold); letter-spacing:.08em; }
+
+  /* Reveal on scroll */
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  .platform, .video, .value { transition-delay:calc(var(--i, 0) * 80ms); }
+  .split img { transition:transform .6s ease; }
+  .split img:hover { transform:rotate(-1deg) scale(1.02); }
+
+  @media (prefers-reduced-motion:reduce) {
+    .reveal { opacity:1; transform:none; }
+    .logo-big, .scroll-hint::after { animation:none; }
+  }
+
+  @media (max-width:760px) {
+    .top nav { display:none; }
+    .split { grid-template-columns:1fr; gap:28px; }
+    section { padding:56px 0; }
+    .hero { min-height:78vh; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="img/logo.png" alt="" width="44" height="44">Miego Pasakos</a>
+    <nav aria-label="Puslapio skyriai">
+      <a href="#klausytis">Kur klausytis</a>
+      <a href="#pasakos">Pasakos</a>
+      <a href="#teveliams">Tėveliams</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <header>
-    <img src="img/avatar.png" alt="Miego Pasakos pelėdžiukas" width="120" height="120">
-    <h1>Miego Pasakos</h1>
-    <p class="lead">Ramios lietuviškos pasakos vaikams (3–7 m.) prieš miegą — apie gerumą, drąsą ir draugystę, su lietuvių tautosakos būtybėmis ir Lietuvos vietomis.</p>
-    <span class="badge">🌙 Nauja pasaka kas vakarą 19:00</span>
-  </header>
+  <div class="hero">
+    <div class="layer bg" data-speed="0.4" role="img" aria-label="Žiemos naktis, sniegu apklota sodyba miške"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <img class="logo-big" src="img/logo.png" alt="Miego Pasakos logotipas — pelėdžiukas ant mėnulio" width="132" height="132">
+      <h1>Miego Pasakos</h1>
+      <p>Ramios lietuviškos pasakos vaikams (3–7 m.) prieš miegą. Nauja pasaka kas vakarą 19:00.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.youtube.com/@MiegoPasakosLT">Žiūrėti YouTube</a>
+        <a class="btn ghost" href="https://open.spotify.com/show/70QlljX40ivVqrEpmoG8a2">Klausytis Spotify</a>
+      </div>
+      <a class="scroll-hint" href="#klausytis" aria-label="Slinkti žemyn"></a>
+    </div>
+  </div>
 
-  <nav class="links" aria-label="Kur klausytis">
-    <a href="https://www.youtube.com/@MiegoPasakosLT"><span class="dot" style="background:#ff3b3b"></span>YouTube</a>
-    <a href="https://open.spotify.com/show/70QlljX40ivVqrEpmoG8a2"><span class="dot" style="background:#1ed760"></span>Spotify</a>
-    <a href="https://podcasts.apple.com/us/podcast/id6840053927"><span class="dot" style="background:#b36bff"></span>Apple Podcasts</a>
-    <a href="https://www.tiktok.com/@miegopasakos"><span class="dot" style="background:#25f4ee"></span>TikTok</a>
-    <a href="https://www.patreon.com/miegopasakos"><span class="dot" style="background:#f96854"></span>Patreon</a>
-  </nav>
-
-  <section aria-labelledby="videos-title">
-    <h2 id="videos-title">Paklausykite</h2>
-    <div class="videos">
-      <div class="video" data-id="joM1qeGt_xY"><p>Kalėdų Senelis ir Mažasis Kaukas</p></div>
-      <div class="video" data-id="bA6adCyPzlQ"><p>Sniego žibintas ir gerumo rogės</p></div>
-      <div class="video" data-id="g_54BnMcwHY"><p>Kūčių nakties žvaigždė ir mažoji pelėdžiukė</p></div>
-      <div class="video" data-id="ZY1Ies_qy8s"><p>Žemėpatis ir pamesta gintaro sagutė</p></div>
+  <section id="klausytis">
+    <div class="wrap">
+      <p class="eyebrow reveal">Kur klausytis</p>
+      <h2 class="reveal">Ta pati pasaka — ten, kur jums patogu</h2>
+      <p class="sub reveal">Su vaizdu prieš miegą ar tik garsu tamsoje: pasirinkite platformą, kurią jau naudojate.</p>
+      <div class="platforms">
+        <a class="platform reveal" href="https://www.youtube.com/@MiegoPasakosLT"><div class="bar" style="background:#ff4545"></div><strong>YouTube</strong><span>Iliustruotos pasakos ir rinkiniai</span></a>
+        <a class="platform reveal" href="https://open.spotify.com/show/70QlljX40ivVqrEpmoG8a2"><div class="bar" style="background:#1ed760"></div><strong>Spotify</strong><span>Tik garsas — be ekrano</span></a>
+        <a class="platform reveal" href="https://podcasts.apple.com/us/podcast/id6840053927"><div class="bar" style="background:#b06bff"></div><strong>Apple Podcasts</strong><span>Tinklalaidė iPhone ir iPad</span></a>
+        <a class="platform reveal" href="https://www.tiktok.com/@miegopasakos"><div class="bar" style="background:#2ff0ea"></div><strong>TikTok</strong><span>Trumpos pasakų dalys</span></a>
+        <a class="platform reveal" href="https://www.patreon.com/miegopasakos"><div class="bar" style="background:#ff7a5c"></div><strong>Patreon</strong><span>Paremkite ir gaukite MP3 bei spalvinimo lapus</span></a>
+      </div>
     </div>
   </section>
 
-  <footer>
-    <p>Visos pasakos — <a href="https://www.youtube.com/@MiegoPasakosLT/videos">YouTube kanale</a>. Labanakt! 🌙</p>
-    <p>© Miego Pasakos</p>
-  </footer>
+  <div class="band" aria-hidden="true">
+    <div class="layer" data-speed="0.25" style="background-image:url(img/menulio_kalva.jpg)"></div>
+    <blockquote>„Užmerk akis, mažyli — mėnulis jau užkūrė savo žibintą, o pasaka tuoj prasidės.“<cite>MIEGO PASAKOS</cite></blockquote>
+  </div>
+
+  <section id="pasakos" class="videos-bg">
+    <div class="wrap">
+      <p class="eyebrow reveal">Pasakos</p>
+      <h2 class="reveal">Paklausykite dabar</h2>
+      <p class="sub reveal">Kiekviena pasaka trunka 5–7 minutes — tiek, kiek reikia nusiraminti ir užmerkti akis.</p>
+      <div class="videos">
+        <div class="video reveal" data-id="joM1qeGt_xY"><p>Kalėdų Senelis ir Mažasis Kaukas</p></div>
+        <div class="video reveal" data-id="bA6adCyPzlQ"><p>Sniego žibintas ir gerumo rogės</p></div>
+        <div class="video reveal" data-id="g_54BnMcwHY"><p>Kūčių nakties žvaigždė ir mažoji pelėdžiukė</p></div>
+        <div class="video reveal" data-id="ZY1Ies_qy8s"><p>Žemėpatis ir pamesta gintaro sagutė</p></div>
+      </div>
+      <div class="more"><a class="btn ghost" href="https://www.youtube.com/@MiegoPasakosLT/videos">Visos pasakos YouTube kanale</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <img class="reveal" src="img/season2.jpg" alt="Gilė ir Molė — šunelių nuotykiai naktiniame miške" width="1200" height="1200" loading="lazy">
+      <div>
+        <p class="eyebrow reveal">2 sezonas</p>
+        <h2 class="reveal">Kalėdinės pasakos — kas vakarą iki Kūčių</h2>
+        <p class="sub reveal">Vienuolika naujų pasakų apie Lietuvos vietas ir tradicijas: nuo Trakų pilies ir Gedimino bokšto iki Kuršių nerijos kopų ir Kūčių stalo. Gruodžio 18 d. — visas sezonas viename vaizdo įraše.</p>
+        <a class="btn primary" href="https://www.youtube.com/@MiegoPasakosLT">Prenumeruoti kanalą</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="teveliams" class="videos-bg">
+    <div class="wrap">
+      <p class="eyebrow reveal">Tėveliams</p>
+      <h2 class="reveal">Sukurta ramiam vakarui</h2>
+      <div class="values">
+        <div class="value reveal"><h3>Ramus tempas</h3><p>Lėtas pasakojimas, švelni muzika be dainų ir tamsios spalvos, kurios nežadina.</p></div>
+        <div class="value reveal"><h3>Gera žinia</h3><p>Kiekviena pasaka turi vertybę: gerumą, drąsą, kantrybę, draugystę.</p></div>
+        <div class="value reveal"><h3>Lietuviška kalba ir tautosaka</h3><p>Kaukai, aitvarai, Laima ir Jūratė — padeda vaikams pažinti savo kultūrą, ir gyvenantiems Lietuvoje, ir užsienyje.</p></div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© Miego Pasakos · Labanakt! 🌙</span>
+    <nav aria-label="Platformos">
+      <a href="https://www.youtube.com/@MiegoPasakosLT">YouTube</a>
+      <a href="https://open.spotify.com/show/70QlljX40ivVqrEpmoG8a2">Spotify</a>
+      <a href="https://podcasts.apple.com/us/podcast/id6840053927">Apple Podcasts</a>
+      <a href="https://www.tiktok.com/@miegopasakos">TikTok</a>
+      <a href="https://www.patreon.com/miegopasakos">Patreon</a>
+    </nav>
+  </div>
+</footer>
+
 <script>
-  // Load YouTube only when a video is clicked (no cookies until then).
+  (function () {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Stagger cards inside each grid.
+    document.querySelectorAll('.platforms, .videos, .values').forEach(function (g) {
+      [].forEach.call(g.children, function (c, i) { c.style.setProperty('--i', i); });
+    });
+
+    // Fade elements in as they scroll into view.
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    // Header turns solid once the page scrolls; parallax layers move slower than the page.
+    var top = document.querySelector('.top'), layers = document.querySelectorAll('[data-speed]'), ticking = false;
+    function onScroll() {
+      top.classList.toggle('solid', scrollY > 40);
+      if (!reduce) layers.forEach(function (l) {
+        var r = l.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        var offset = (r.top + r.height / 2 - innerHeight / 2) * -parseFloat(l.dataset.speed);
+        l.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
+      });
+      ticking = false;
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    // Gentle falling snow with a few twinkling stars, drawn only while the hero is visible.
+    var cv = document.getElementById('snow');
+    if (!cv || reduce) return;
+    var ctx = cv.getContext('2d'), flakes = [], w, h, dpr = Math.min(devicePixelRatio || 1, 2), visible = true;
+    function size() {
+      w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(w * h / 9000);
+      flakes = Array.from({ length: n }, function () {
+        return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + .6, v: Math.random() * .5 + .25,
+                 d: Math.random() * Math.PI * 2, star: Math.random() < .12 && Math.random() * h < h * .5 };
+      });
+    }
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(draw); }).observe(cv);
+    var t = 0;
+    function draw() {
+      if (!visible) return;
+      t += .016; ctx.clearRect(0, 0, w, h);
+      flakes.forEach(function (f) {
+        if (f.star) {
+          var a = .35 + .45 * Math.sin(t * 1.6 + f.d);
+          ctx.fillStyle = 'rgba(255,236,180,' + a.toFixed(2) + ')';
+          ctx.beginPath(); ctx.arc(f.x, f.y * .5, f.r * .8, 0, 7); ctx.fill();
+          return;
+        }
+        f.y += f.v; f.x += Math.sin(t + f.d) * .35;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        ctx.fillStyle = 'rgba(255,255,255,' + (.35 + f.r / 5).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    addEventListener('resize', size); size(); draw();
+  })();
+</script>
+<script>
+  // YouTube loads only after a click, so the page sets no cookies until then.
   document.querySelectorAll('.video').forEach(function (el) {
     var id = el.dataset.id, title = el.querySelector('p').textContent;
     var btn = document.createElement('button');
@@ -81,9 +321,10 @@
     btn.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
     btn.addEventListener('click', function () {
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
       f.title = title;
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
       btn.replaceWith(f);
     });
     el.prepend(btn);
