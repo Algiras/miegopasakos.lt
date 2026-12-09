@@ -2,7 +2,7 @@
 
 > Miego Pasakos („Sleep Stories") is a Lithuanian-language bedtime story channel for children aged 3–7. Calm stories with gentle music and illustrations, rooted in Lithuanian folklore and places. A new story is published every other evening at 19:00 (Vilnius time).
 
-Language: Lithuanian (lt). Audience: parents of young children looking for calm bedtime stories in Lithuanian, including Lithuanian families abroad.
+Languages: Lithuanian (lt) is the original; the website also has an English version at https://miegopasakos.lt/en/ (English audio and subtitles are being added). Audience: parents of young children looking for calm bedtime stories in Lithuanian, including Lithuanian families abroad.
 
 ## Where to listen
 
@@ -25,4 +25,4 @@ Language: Lithuanian (lt). Audience: parents of young children looking for calm 
 ## Good to know
 
 - Suitable search phrases: „pasakos vaikams prieš miegą", „lietuviškos pasakos", „pasakos prieš miegą", "Lithuanian bedtime stories for kids"
-- Website: https://miegopasakos.lt/
+- Website: https://miegopasakos.lt/ (Lithuanian) and https://miegopasakos.lt/en/ (English)

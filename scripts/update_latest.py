@@ -1,4 +1,4 @@
-"""Put the 4 newest full episodes (not Shorts) from the YouTube feed into index.html."""
+"""Put the 4 newest full episodes (not Shorts) from the YouTube feed into index.html and en/index.html."""
 import html, io, re, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -32,7 +32,7 @@ for vid, _ in eps:
         im.crop((left, top, left + cw, h)).resize((640, 360), Image.LANCZOS).save(poster, quality=85)
 
 rows = "".join(f'        <div class="video reveal" data-id="{v}"><p>{html.escape(t)}</p></div>\n' for v, t in eps)
-page = root / "index.html"
-s = page.read_text()
-s = re.sub(r"(<!-- latest:start[^>]*-->\n).*?(\s*<!-- latest:end -->)", lambda m: m.group(1) + rows.rstrip("\n") + m.group(2), s, flags=re.S)
-page.write_text(s)
+for page in (root / "index.html", root / "en" / "index.html"):
+    s = page.read_text()
+    s = re.sub(r"(<!-- latest:start[^>]*-->\n).*?(\s*<!-- latest:end -->)", lambda m: m.group(1) + rows.rstrip("\n") + m.group(2), s, flags=re.S)
+    page.write_text(s)

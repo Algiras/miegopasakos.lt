@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://miegopasakos.lt/</loc><changefreq>daily</changefreq></url>
-  <url><loc>https://miegopasakos.lt/privatumas.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://miegopasakos.lt/</loc><changefreq>daily</changefreq>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://miegopasakos.lt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miegopasakos.lt/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miegopasakos.lt/"/></url>
+  <url><loc>https://miegopasakos.lt/en/</loc><changefreq>daily</changefreq>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://miegopasakos.lt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miegopasakos.lt/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miegopasakos.lt/"/></url>
+  <url><loc>https://miegopasakos.lt/privatumas.html</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://miegopasakos.lt/privatumas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miegopasakos.lt/en/privacy.html"/></url>
+  <url><loc>https://miegopasakos.lt/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://miegopasakos.lt/privatumas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://miegopasakos.lt/en/privacy.html"/></url>
 </urlset>
