@@ -6,12 +6,16 @@
 <title>Miego Pasakos — ramios lietuviškos pasakos vaikams prieš miegą</title>
 <meta name="description" content="Ramios lietuviškos pasakos vaikams (3–7 m.) prieš miegą. Klausykite YouTube, Spotify, Apple Podcasts ir TikTok. Nauja pasaka kas antrą vakarą 19:00.">
 <link rel="canonical" href="https://miegopasakos.lt/">
+<link rel="alternate" hreflang="lt" href="https://miegopasakos.lt/">
+<link rel="alternate" hreflang="en" href="https://miegopasakos.lt/en/">
+<link rel="alternate" hreflang="x-default" href="https://miegopasakos.lt/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Miego Pasakos — pasakos vaikams prieš miegą">
 <meta property="og:description" content="Ramios lietuviškos pasakos vaikams (3–7 m.). Nauja pasaka kas antrą vakarą 19:00.">
 <meta property="og:image" content="https://miegopasakos.lt/img/banner.jpg">
 <meta property="og:url" content="https://miegopasakos.lt/">
 <meta property="og:locale" content="lt_LT">
+<meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d1330">
 <link rel="icon" href="img/logo.png">
@@ -39,6 +43,12 @@
   .brand img { width:36px; height:36px; border-radius:50%; }
   .top nav a { margin-left:22px; text-decoration:none; color:var(--muted); font-size:.95rem; }
   .top nav a:hover { color:var(--ink); }
+
+  .top nav { margin-left:auto; }
+  .lang { margin-left:22px; display:flex; gap:2px; font-size:.85rem; }
+  .lang a { padding:4px 10px; border-radius:999px; text-decoration:none; color:var(--muted); }
+  .lang a:hover { color:var(--ink); }
+  .lang a[aria-current] { color:var(--gold-ink); background:var(--gold); }
 
   /* Hero */
   .hero { position:relative; min-height:100vh; display:flex; align-items:center;
@@ -175,6 +185,7 @@
     .split img { max-width:240px; }
     section { padding:56px 0; }
     .hero { min-height:78vh; }
+    .hero .wrap { padding-top:96px; }
   }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 
@@ -201,6 +212,7 @@
       <a href="#teveliams">Tėveliams</a>
       <a href="#naujienos">Naujienos</a>
     </nav>
+    <div class="lang" role="group" aria-label="Kalba / Language"><a href="/" hreflang="lt" lang="lt" aria-current="true">LT</a><a href="/en/" hreflang="en" lang="en">EN</a></div>
   </div>
 </header>
 
