@@ -177,6 +177,16 @@
     .hero { min-height:78vh; }
   }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+
+  /* Newsletter signup */
+  .signup { background:linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%); }
+  .signup .box { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,420px); gap:48px; align-items:center;
+                 border:1px solid var(--line); border-radius:24px; padding:40px; background:rgba(22,32,80,.55); }
+  .signup .box img.mascot { width:100%; max-width:150px; border-radius:50%; margin:0 0 18px; box-shadow:0 12px 36px rgba(0,0,0,.4); }
+  .signup iframe { width:100%; height:780px; border:0; border-radius:16px; background:#fff; display:block; }
+  .signup small { display:block; margin-top:12px; color:var(--muted); font-size:.85rem; }
+  .signup small a { color:var(--gold); }
+  @media (max-width:820px) { .signup .box { grid-template-columns:1fr; padding:26px; gap:28px; } }
 </style>
 </head>
 <body>
@@ -189,6 +199,7 @@
       <a href="#pasakos">Pasakos</a>
       <a href="#veikejai">Veikėjai</a>
       <a href="#teveliams">Tėveliams</a>
+      <a href="#naujienos">Naujienos</a>
     </nav>
   </div>
 </header>
@@ -303,6 +314,21 @@
     </div>
   </section>
 
+  <section id="naujienos" class="signup">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <img class="mascot reveal" src="img/chars/gile.jpg" alt="Gilė" width="150" height="150" loading="lazy">
+          <p class="eyebrow reveal">Naujienos</p>
+          <h2 class="reveal">Nauja pasaka — jūsų pašte</h2>
+          <p class="sub reveal">Retkarčiais parašysime apie naują pasaką ar spalvinimo knygelę. Jokio šlamšto; atsisakyti galite bet kada vienu paspaudimu.</p>
+          <small class="reveal">Prenumerata patvirtinama laišku. <a href="privatumas.html">Privatumo politika</a></small>
+        </div>
+        <iframe src="https://68ef0719.sibforms.com/v2/serve/MUIFAIGlDTl3er02-T77FXwnXOmVv4ynlfDW1RtPc72UQY76LUqdcUCJea9_Q2QDHz_NnbsJKj-_iPn4-jftZIMraL7tUHwv_KyvhEmGjPwN3a5-_L580roluK-Nr1MfAgk2rfvwRTk2p_jXrmlwdW_m_6dL9Coc0qSthFCrlR98SCvDbbRlLX3pJMN3Ve2lAhxAkUZo_9OwdKdL1Q==" title="Prenumeratos forma" loading="lazy" scrolling="no"></iframe>
+      </div>
+    </div>
+  </section>
+
   <section id="teveliams" class="videos-bg">
     <div class="wrap">
       <p class="eyebrow reveal">Tėveliams</p>
@@ -318,7 +344,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© Miego Pasakos · Labanakt! 🌙</span>
+    <span>© Miego Pasakos · Labanakt! 🌙 · <a href="privatumas.html">Privatumas</a></span>
     <nav aria-label="Platformos">
       <a href="https://www.youtube.com/@MiegoPasakosLT">YouTube</a>
       <a href="https://open.spotify.com/show/70QlljX40ivVqrEpmoG8a2">Spotify</a>
