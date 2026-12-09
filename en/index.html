@@ -95,6 +95,8 @@
   .split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
   .split { grid-template-columns:minmax(0,360px) 1fr; justify-content:center; }
   .split img { width:100%; max-width:360px; height:auto; aspect-ratio:1; justify-self:center; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .split.flip { grid-template-columns:1fr minmax(0,360px); }
+  .split.flip img { order:2; object-fit:cover; }
   .values { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:18px; margin-top:8px; }
   .value { padding:22px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); }
   .value h3 { margin:0 0 6px; font-family:var(--serif); font-weight:normal; font-size:1.2rem; color:var(--gold); }
@@ -183,6 +185,8 @@
     .top nav { display:none; }
     .split { grid-template-columns:1fr; gap:28px; }
     .split img { max-width:240px; }
+    .split.flip { grid-template-columns:1fr; }
+    .split.flip img { order:0; }
     section { padding:56px 0; }
     .hero { min-height:78vh; }
     .hero .wrap { padding-top:96px; }
@@ -322,6 +326,18 @@
         <h2 class="reveal">Season 2 is presented by Gilė and Molė</h2>
         <p class="sub reveal">Christmas stories about Lithuania: eleven new tales about Lithuanian places and traditions, from Trakai Castle and Gediminas’ Tower to the dunes of the Curonian Spit and the Christmas Eve table.</p>
         <a class="btn primary" href="https://www.youtube.com/@MiegoPasakosLT">Subscribe to the channel</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="spalvinimas" class="videos-bg">
+    <div class="wrap split flip">
+      <img class="reveal" src="/img/spalvinimas.jpg" alt="A child colouring a page from the story of Santa and Trakai Castle" width="800" height="800" loading="lazy">
+      <div>
+        <p class="eyebrow reveal">Colouring books</p>
+        <h2 class="reveal">A story you can colour in</h2>
+        <p class="sub reveal">Every story has its own colouring book: a printable PDF (A4 or US Letter) with scenes from the tale and a page of Lithuanian words. The text is in English with Lithuanian lines alongside. Single books are made with your child’s name on the cover and emailed within 24 hours; season bundles are an instant download.</p>
+        <a class="btn primary" href="https://www.etsy.com/shop/SpacyArtisan" rel="noopener">Colouring books on Etsy</a>
       </div>
     </div>
   </section>

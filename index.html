@@ -95,6 +95,8 @@
   .split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
   .split { grid-template-columns:minmax(0,360px) 1fr; justify-content:center; }
   .split img { width:100%; max-width:360px; height:auto; aspect-ratio:1; justify-self:center; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .split.flip { grid-template-columns:1fr minmax(0,360px); }
+  .split.flip img { order:2; object-fit:cover; }
   .values { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:18px; margin-top:8px; }
   .value { padding:22px; border-radius:16px; border:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); }
   .value h3 { margin:0 0 6px; font-family:var(--serif); font-weight:normal; font-size:1.2rem; color:var(--gold); }
@@ -183,6 +185,8 @@
     .top nav { display:none; }
     .split { grid-template-columns:1fr; gap:28px; }
     .split img { max-width:240px; }
+    .split.flip { grid-template-columns:1fr; }
+    .split.flip img { order:0; }
     section { padding:56px 0; }
     .hero { min-height:78vh; }
     .hero .wrap { padding-top:96px; }
@@ -322,6 +326,18 @@
         <h2 class="reveal">2 sezoną pristato Gilė ir Molė</h2>
         <p class="sub reveal">Kalėdinės pasakos apie Lietuvą: vienuolika naujų pasakų apie Lietuvos vietas ir tradicijas: nuo Trakų pilies ir Gedimino bokšto iki Kuršių nerijos kopų ir Kūčių stalo.</p>
         <a class="btn primary" href="https://www.youtube.com/@MiegoPasakosLT">Prenumeruoti kanalą</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="spalvinimas" class="videos-bg">
+    <div class="wrap split flip">
+      <img class="reveal" src="img/spalvinimas.jpg" alt="Vaikas spalvina pasakos apie Kalėdų Senelį ir Trakų pilį puslapį" width="800" height="800" loading="lazy">
+      <div>
+        <p class="eyebrow reveal">Spalvinimo knygelės</p>
+        <h2 class="reveal">Pasaka, kurią galima nuspalvinti</h2>
+        <p class="sub reveal">Kiekviena pasaka turi savo spalvinimo knygelę: spausdinamą PDF (A4 arba US Letter) su pasakos scenomis ir lietuviškų žodžių puslapiu. Tekstai anglų kalba su lietuviškomis eilutėmis, tad tinka ir užsienyje augantiems vaikams. Atskiros knygelės daromos su vaiko vardu ant viršelio ir atsiunčiamos el. paštu per 24 valandas, o sezono rinkinius galima atsisiųsti iš karto.</p>
+        <a class="btn primary" href="https://www.etsy.com/shop/SpacyArtisan" rel="noopener">Spalvinimo knygelės Etsy parduotuvėje</a>
       </div>
     </div>
   </section>
